@@ -73,7 +73,20 @@ hatch run docs:build
 
 ## Usage
 
-...
+```python
+from dartfx.croissant import codebook_to_croissant, normalize_croissant, validate_croissant
+from dartfx.ddi.ddicodebook import loadxml
+
+codebook = loadxml("study_ddi.xml")
+metadata = codebook_to_croissant(codebook, include_codes=True, max_codes=100)
+payload = metadata.to_json()
+
+is_valid, issues = validate_croissant(metadata)
+```
+
+Features:
+- **DDI-Codebook → MLCommons Croissant** (`codebook_to_croissant`): Supports single- and multi-file DDI-Codebook studies (`FileObject` + `RecordSet` per file), water-filling per-file variable budgeting (`max_variables`), and category/code-list `RecordSet`s.
+- **Validation & Normalization** (`validate_croissant`, `normalize_croissant`): Validates Croissant JSON-LD via `mlcroissant` and enriches native Croissant payloads.
 
 ## Roadmap
 
