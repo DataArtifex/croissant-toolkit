@@ -74,19 +74,24 @@ hatch run docs:build
 ## Usage
 
 ```python
-from dartfx.croissant import codebook_to_croissant, normalize_croissant, validate_croissant
-from dartfx.ddi.ddicodebook import loadxml
+from dartfx.croissant import (
+    ddi_type_to_croissant_dtype,
+    infer_encoding_format,
+    normalize_croissant,
+    sanitize_croissant_id,
+    validate_croissant,
+)
 
-codebook = loadxml("study_ddi.xml")
-metadata = codebook_to_croissant(codebook, include_codes=True, max_codes=100)
-payload = metadata.to_json()
-
-is_valid, issues = validate_croissant(metadata)
+# Normalize and validate a Croissant JSON-LD payload
+normalized = normalize_croissant(payload)
+is_valid, issues = validate_croissant(normalized)
 ```
 
+> **Crosswalk note:** DDI-Codebook → MLCommons Croissant (1.0 / 1.1) conversions are provided by `dartfx-crosswalk` (`dartfx.crosswalk`).
+
 Features:
-- **DDI-Codebook → MLCommons Croissant** (`codebook_to_croissant`): Supports single- and multi-file DDI-Codebook studies (`FileObject` + `RecordSet` per file), water-filling per-file variable budgeting (`max_variables`), and category/code-list `RecordSet`s.
 - **Validation & Normalization** (`validate_croissant`, `normalize_croissant`): Validates Croissant JSON-LD via `mlcroissant` and enriches native Croissant payloads.
+- **Croissant Utilities** (`ddi_type_to_croissant_dtype`, `infer_encoding_format`, `sanitize_croissant_id`): Shared data-type mapping, encoding inference, and JSON-LD identifier sanitization helpers.
 
 ## Roadmap
 
