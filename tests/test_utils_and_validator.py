@@ -21,5 +21,8 @@ def test_utils_and_validator() -> None:
     assert norm["@context"] == "https://schema.org/"
     assert norm["name"] == "Test"
     assert norm["url"] == "https://example.org"
-    is_valid, _issues = validate_croissant(norm)
-    assert isinstance(is_valid, bool)
+    report = validate_croissant(norm)
+    assert isinstance(report.summary.valid, bool)
+    assert report.spec == "croissant@1.1"
+    assert report.summary.score is not None
+    assert "Validation Report" in report.to_markdown()

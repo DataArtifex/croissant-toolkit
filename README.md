@@ -100,3 +100,7 @@ Features:
 ## Contributing
 
 Contributions are welcome! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines and information on how to get started.
+
+## Validation (`ValidationReport`)
+
+`validate_croissant(payload, *, version="1.1", profile=None, strict=False, include_profile=True, max_issues=200)` returns a shared `dartfx.utils.validation.ValidationReport` capturing both `mlcroissant` errors and warnings, an offline JSON-LD expansion sanity check, and default / `rai` profile QA rules.
