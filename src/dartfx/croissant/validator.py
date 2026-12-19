@@ -268,6 +268,7 @@ def validate_croissant(
     strict: bool = False,
     include_profile: bool = True,
     max_issues: int = 200,
+    min_severity: ValidationSeverity | str = ValidationSeverity.WARNING,
 ) -> ValidationReport:
     """Validate a Croissant JSON-LD artifact and return a unified ``ValidationReport``.
 
@@ -353,6 +354,7 @@ def validate_croissant(
         include_profile=include_profile,
         score=score,
         max_issues=max_issues,
+        min_severity=min_severity,
         duration_ms=elapsed_ms,
         metadata={"engines_run": engines_run, "strict": strict},
     )
